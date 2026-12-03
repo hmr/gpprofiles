@@ -141,11 +141,12 @@ esac
 
 # System update combo for debian/ubuntu
 if [[ $(_chkdist) == "ubuntu" || $(_chkdist) == "debian" ]]; then
+<<<<<<< Updated upstream
   echo -n ", ubuntu-update()"
   function ubuntu-update() {
   echo "${MAGENTA}===== Updating system =====${NORMAL}"
   sudo apt update \
-    && apt list --upgradable \
+    && PAGER= apt list --upgradable \
     && echo -n "${YELLOW}==================== HIT ENTER TO PROCEED ====================${NORMAL}" \
     && read -r \
     && sudo apt upgrade -y \
